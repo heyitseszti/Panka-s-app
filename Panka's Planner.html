@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panka’s Planner</title>
+<meta name="claude:search" content="A planner app for a school psychologist with a private care space for mood check-ins and therapy notes, with daily, weekly and monthly views, a session and meeting log, caseload and report trackers, optional studies section and a brain dump. Styled in burgundy, muted green and cream with small flower drawings. Like a digital planner or student organiser.">
+<style>
+:root{--bg:#f2eee5;--card:#fbf8f2;--ink:#2b1519;--wine:#6c1f33;--pink:#e3e8da;--rose:#b5657a;--gold:#6f8b73;--line:#d8d2c4;--mute:#6a5a58;--fur:#faf3e8;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150d10;--card:#211519;--ink:#efe5e0;--wine:#e08fa5;--pink:#232d25;--rose:#c26b85;--gold:#93b399;--line:#3b2b30;--mute:#b7a3a3;--fur:#f0e6dc;--on:#150d10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150d10;--card:#211519;--ink:#efe5e0;--wine:#e08fa5;--pink:#232d25;--rose:#c26b85;--gold:#93b399;--line:#3b2b30;--mute:#b7a3a3;--fur:#f0e6dc;--on:#150d10;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:12px 14px 96px}
+h1,h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--ink)}h2{font-size:22px}
+small,.mut{color:var(--mute);font-size:12.5px}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:12px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.nav>div{text-align:center;flex:1}
+button{font:inherit;cursor:pointer}
+.ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--wine);font-size:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--wine)}
+.pk{background:var(--pink)}
+input,textarea,select{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:7px 2px;width:100%;border-radius:0;min-width:0}
+textarea{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
+select option{background:var(--card);color:var(--ink)}
+input[type=checkbox]{appearance:none;width:20px;height:20px;border:1.5px solid var(--gold);border-radius:6px;padding:0;flex:none;margin:0}
+input[type=checkbox]:checked{background:var(--wine);border-color:var(--wine);box-shadow:inset 0 0 0 3px var(--card)}
+.row{display:flex;align-items:center;gap:10px;margin:2px 0}
+.row.t{gap:8px}.sp{flex:1}
+.btn{background:var(--wine);color:var(--on);border:0;border-radius:20px;padding:8px 16px;font-size:14px}
+.btn.o{background:transparent;color:var(--wine);border:1px solid var(--wine)}
+.x{background:none;border:0;color:var(--mute);font-size:20px;padding:0 4px}
+.en{display:flex;gap:8px}.en button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:8px}
+.en button.on{background:var(--wine);color:var(--on);border-color:var(--wine)}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:2px solid var(--gold);padding:6px 6px calc(env(safe-area-inset-bottom,0px) + 6px);z-index:5}
+.tabs button{flex:1;max-width:100px;background:none;border:0;color:var(--mute);padding:8px 2px;font-size:13.5px;border-radius:10px}
+.tabs button.on{color:var(--wine);font-weight:700;background:var(--pink)}
+.wk{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px;color:var(--ink)}
+.wk.today{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.wk b{width:42px;color:var(--wine)}.wk span{font-size:13px;color:var(--mute)}
+.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.grid .h{text-align:center;font-size:11px;color:var(--mute);padding:2px}
+.grid button{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:3px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.grid button.we{background:var(--pink)}.grid button.today{border:2px solid var(--gold)}
+.grid .dots{display:flex;gap:3px;height:6px}.grid .dots i{width:6px;height:6px;border-radius:50%}
+.d1{background:var(--gold)}.d2{background:var(--wine)}.d3{background:var(--rose)}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;background:var(--pink);color:var(--wine);font-size:12px}
+.empty{text-align:center;padding:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ses{display:grid;grid-template-columns:22px 92px 1fr 24px;gap:8px;align-items:center;margin-top:6px}.ses+select{font-size:13.5px;color:var(--mute);margin-bottom:4px}
+.moods{display:flex;gap:6px}.moods button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 0;font-size:13px}.moods button.on{background:var(--wine);color:var(--on);border-color:var(--wine)}
+.trend{display:flex;align-items:flex-end;gap:4px;height:62px}.trend i{flex:1;border-radius:4px 4px 0 0;background:var(--wine)}
+.sub{margin:16px 0 8px;font-family:Georgia,serif;font-size:18px;color:var(--wine)}
+</style></head><body><div id="app"></div>
+<script>
+const K='panka-planner-v1';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+S.days=S.days||{};S.cases=S.cases||[];S.thx=S.thx||[];S.tq=S.tq||[];S.tool=S.tool||[];S.ppl=S.ppl||[];S.nx=S.nx||{d:'',t:'',w:''};S.wind=S.wind||'';S.crisis=S.crisis||'';S.reports=S.reports||[];S.schools=S.schools||[];S.sup=S.sup||'';S.tgt=S.tgt||'';S.exams=S.exams||[];S.asg=S.asg||[];S.courses=S.courses||[];S.dump=S.dump||'';S.wins=S.wins||[];S.fresh=S.fresh||['','',''];
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const TK=ymd(new Date());let cur=TK,tab='today';
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const day=k=>S.days[k]||(S.days[k]={top:[{t:'',d:0},{t:'',d:0},{t:'',d:0}],en:'',wf:'',wt:'',site:'',mood:'',sleep:'',cw:'',ch:'',gd:'',ss:[],dc:[],fu:[],ml:['','','',''],nt:''});
+const hrs=d=>{if(!d||!d.wf||!d.wt)return 0;const f=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};let m=f(d.wt)-f(d.wf);if(m<0)m+=1440;return m/60};
+const fh=h=>h?(Math.round(h*10)/10)+'h':'';
+const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const long=k=>pd(k).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const add=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return ymd(d)};
+const monday=k=>{const d=pd(k);return add(k,-((d.getDay()+6)%7))};
+const EX=['happy','sleepy','shocked','smug','derp','shades','heart','grumpy'];
+function cat(e,sz){sz=sz||44;const W='var(--wine)',G='var(--gold)',R='var(--rose)',FU='var(--fur)',PK='var(--pink)';
+const P=(n,rx,ry,off,fill,r0,op)=>Array.from({length:n},(_,i)=>`<ellipse cx="0" cy="${-off}" rx="${rx}" ry="${ry}" transform="rotate(${(r0||0)+i*360/n})" fill="${fill}" fill-opacity="${op||1}" stroke="${W}" stroke-width="1.6"/>`).join('');
+const stem=(y)=>`<path d="M0,${y}C5,14 -5,30 0,50" fill="none" stroke="${G}" stroke-width="2.6" stroke-linecap="round"/><path d="M0,30C-14,20 -22,26 -25,32C-14,36 -5,35 0,30Z" fill="${G}" fill-opacity=".55" stroke="${G}" stroke-width="1.4"/><path d="M1,20C14,10 22,16 25,22C14,26 6,25 1,20Z" fill="${G}" fill-opacity=".55" stroke="${G}" stroke-width="1.4"/>`;
+let o='';
+if(e=='happy')o=stem(-14)+`<g transform="translate(0,-16)">${P(10,5,13,13,FU)}<circle r="7.5" fill="${W}"/><circle r="3" fill="${R}"/></g>`;
+else if(e=='heart')o=stem(-12)+`<g transform="translate(0,-16)">${P(6,10,11,9,R,0,.85)}<circle r="11" fill="${R}" stroke="${W}" stroke-width="1.6"/><path d="M-6,-3C-6,-9 6,-9 6,-2C6,5 -4,6 -7,0M-2,-1C-1,-4 3,-3 2,0" fill="none" stroke="${W}" stroke-width="1.5" stroke-linecap="round"/></g>`;
+else if(e=='smug')o=stem(-8)+`<g transform="translate(0,-7)"><path d="M-3,0C-22,-4 -24,-26 -15,-36C-7,-30 -2,-14 -3,0Z" fill="${R}" fill-opacity=".8" stroke="${W}" stroke-width="1.6"/><path d="M3,0C22,-4 24,-26 15,-36C7,-30 2,-14 3,0Z" fill="${R}" fill-opacity=".8" stroke="${W}" stroke-width="1.6"/><path d="M0,2C-13,-4 -11,-26 0,-42C11,-26 13,-4 0,2Z" fill="${R}" stroke="${W}" stroke-width="1.6"/></g>`;
+else if(e=='shocked')o=stem(-12)+`<g transform="translate(0,-16)">${P(5,11,11,10,FU)}<circle r="5.5" fill="${W}"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${8*Math.cos(i*1.047)}" cy="${8*Math.sin(i*1.047)}" r="1.2" fill="${W}"/>`).join('')}</g>`;
+else if(e=='shades')o=stem(-12)+`<g transform="translate(0,-16)">${P(14,3.4,11,13,R,0,.75)}<circle r="10.5" fill="${W}"/><circle r="5" fill="none" stroke="${R}" stroke-width="1.2"/></g>`;
+else if(e=='grumpy')o=stem(-10)+`<g transform="translate(0,-14)">${P(8,9,11,13,PK)}${P(8,7,8,7,R,22,.85)}<circle r="5.5" fill="${R}" stroke="${W}" stroke-width="1.4"/></g>`;
+else if(e=='sleepy'){o=`<path d="M0,-40V50" stroke="${G}" stroke-width="2.6" stroke-linecap="round"/><path d="M0,34C-14,24 -22,30 -25,36C-14,40 -5,39 0,34Z" fill="${G}" fill-opacity=".55" stroke="${G}" stroke-width="1.4"/><path d="M1,28C14,18 22,24 25,30C14,34 6,33 1,28Z" fill="${G}" fill-opacity=".55" stroke="${G}" stroke-width="1.4"/>`;
+for(let j=0;j<7;j++){const y=-36+j*8;o+=`<ellipse cx="-4.5" cy="${y}" rx="3" ry="5.2" transform="rotate(-28 -4.5 ${y})" fill="${R}" fill-opacity=".8" stroke="${W}" stroke-width="1.3"/><ellipse cx="4.5" cy="${y+3}" rx="3" ry="5.2" transform="rotate(28 4.5 ${y+3})" fill="${R}" fill-opacity=".8" stroke="${W}" stroke-width="1.3"/>`}
+o+=`<ellipse cx="0" cy="-44" rx="3" ry="5" fill="${R}" stroke="${W}" stroke-width="1.3"/>`}
+else{o=`<path d="M-6,50C-12,22 10,-8 2,-46" fill="none" stroke="${G}" stroke-width="2.6" stroke-linecap="round"/>`;
+[[-7,38,1],[-4,28,-1],[-1,16,1],[3,5,-1],[6,-8,1],[6,-20,-1],[4,-32,1],[2,-44,0]].forEach(([x,y,s],i)=>{o+=`<ellipse cx="${x+s*9}" cy="${y}" rx="8.5" ry="6" transform="rotate(${s*-25} ${x+s*9} ${y})" fill="${G}" fill-opacity=".55" stroke="${G}" stroke-width="1.4"/>`})}
+return `<svg width="${sz*1.15}" height="${sz}" viewBox="-60 -52 120 104" aria-hidden="true">${o}</svg>`}
+const ce=()=>EX[(pd(cur).getDate()+pd(cur).getMonth())%EX.length];
+const I=(r,k,v,ph,t,x)=>`<input data-r="${r}" data-k="${k}" value="${esc(v)}" placeholder="${ph||''}" ${t?'type='+t:''} ${x||''}>`;
+const C=(r,k,v,x)=>`<input type="checkbox" data-r="${r}" data-k="${k}" ${v?'checked':''} ${x||'data-re=1'}>`;
+const root=r=>r=='d'?day(cur):S;
+function setp(o,p,v){const a=p.split('.');for(let i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
+function head(t,sub){return `<div class="top"><div><h1>${t}</h1><small>${sub}</small></div>${cat(ce(),50)}</div>`}
+function nav(l,sub){return `<div class="nav"><button class="ic" data-nav="-1">‹</button><div><h2>${l}</h2><small>${sub||''}</small></div><button class="ic" data-nav="1">›</button></div>`}
+const TY=['Counselling','Assessment','Observation','Teacher consult','Parent meeting','Team meeting','Group','Other'],CS=['Active','Monitoring','Waiting','Closed'],RS=['To do','Drafting','Review','Sent'];
+const sel=(r,k,v,L)=>`<select data-r="${r}" data-k="${k}" data-re=1>${L.map(s=>`<option ${v==s?'selected':''}>${s}</option>`).join('')}</select>`;
+function cd(k){if(!k)return'';const n=Math.round((pd(k)-pd(TK))/864e5);return n==0?'today':n==1?'tomorrow':n>1?'in '+n+' days':'passed'}
+const dl=k=>S.reports.some(r=>r.due==k&&r.st!='Sent')||S.exams.some(e=>e.date==k)||S.asg.some(e=>e.due==k&&e.st!='Done');
+function vToday(){const d=day(cur),h=hrs(d),all=d.top.every(x=>x.t&&x.d);
+const lst=(key,title,ph)=>`<div class="card"><h3>${title}</h3>${d[key].map((x,i)=>`<div class="row">${C('d',key+'.'+i+'.d',x.d,'')}${I('d',key+'.'+i+'.t',x.t,ph)}<button class="x" data-del="${key}.${i}">×</button></div>`).join('')}<div style="margin-top:8px"><button class="btn o" data-add="${key}">+ add</button></div></div>`;
+return head('Panka’s Planner','Plan the day, then let it be enough.')+nav(long(cur),cur==TK?'Today':'<a data-now=1 style="color:var(--wine)">back to today</a>')+
+(all?`<div class="card pk row">${cat('heart',46)}<div><b>Top 3 done!</b><br><small>Everything else is a bonus.</small></div></div>`:'')+
+`<div class="card"><h3>Energy today</h3><div class="en">${['low','okay','high'].map(e=>`<button data-en="${e}" class="${d.en==e?'on':''}">${e}</button>`).join('')}</div></div>
+<div class="card pk"><h3>Top 3 for today</h3>${d.top.map((x,i)=>`<div class="row">${C('d','top.'+i+'.d',x.d)}${I('d','top.'+i+'.t',x.t,'one thing that matters')}</div>`).join('')}</div>
+<div class="card"><h3>Work today ${h?'· '+fh(h):''}</h3><div class="two"><label class="mut">from${I('d','wf',d.wf,'','time','data-re=1')}</label><label class="mut">to${I('d','wt',d.wt,'','time','data-re=1')}</label></div>${I('d','site',d.site,'which school / site today')}</div>
+<div class="card"><h3>Sessions & meetings</h3>${d.ss.map((x,i)=>`<div class="ses">${C('d','ss.'+i+'.d',x.d,'')}${I('d','ss.'+i+'.tm',x.tm,'','time')}${I('d','ss.'+i+'.who',x.who,'initials / code')}<button class="x" data-del="ss.${i}">×</button></div>${sel('d','ss.'+i+'.ty',x.ty,TY)}`).join('')}<div style="margin-top:8px"><button class="btn o" data-add="ss">+ session or meeting</button></div><small class="mut">Tip: use initials or codes, never full names.</small></div>`+
+lst('dc','Notes & reports to write','case notes, report, summary')+lst('fu','Follow-ups','call, email, referral, consult')+
+`<div class="card"><h3>Meals (optional)</h3>${['Breakfast','Lunch','Dinner','Snack'].map((m,i)=>`<div class="row"><span class="mut" style="width:72px">${m}</span>${I('d','ml.'+i,d.ml[i])}</div>`).join('')}</div>
+<div class="card"><h3>One good moment / notes</h3><textarea data-r="d" data-k="nt">${esc(d.nt)}</textarea></div>`}
+function vWeek(){const m=monday(cur);let tot=0,ns=0,o='';
+for(let i=0;i<7;i++){const k=add(m,i),d=S.days[k],h=hrs(d);tot+=h;const ss=d?d.ss.length:0,sd=d?d.ss.filter(x=>x.d).length:0;ns+=ss;const due=dl(k);
+o+=`<button class="wk ${k==TK?'today':''}" data-open="${k}"><b>${DN[i]}</b><span>${pd(k).getDate()}</span><div class="sp">${h?'<span class="pill">'+fh(h)+'</span> ':''}${ss?'<span class="pill">'+ss+' session'+(ss>1?'s':'')+'</span> ':''}${due?'<span class="pill">deadline</span> ':''}${d&&d.site?'<br><span>'+esc(d.site)+'</span>':''}</div>›</button>`}
+const t=parseFloat(S.tgt)||0;
+return head('This week','Zoom out. Tap a day to open it.')+nav(pd(m).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' – '+pd(add(m,6)).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+`<div class="card pk"><h3>This week</h3><b style="font-size:20px">${fh(tot)||'0h'}</b> <span class="mut">worked · ${ns} session${ns==1?'':'s'}</span>${t?`<div class="bar"><i style="width:${Math.min(100,tot/t*100)}%"></i></div>`:''}<div class="row" style="margin-top:6px"><span class="mut">Weekly hours target (optional)</span><input style="width:70px" type="number" inputmode="decimal" data-r="S" data-k="tgt" data-re=1 value="${esc(S.tgt)}"></div></div>`+o}
+function vMonth(){const d=pd(cur),y=d.getFullYear(),mo=d.getMonth(),n=new Date(y,mo+1,0).getDate(),off=(new Date(y,mo,1).getDay()+6)%7;
+let g=DN.map(x=>`<div class="h">${x}</div>`).join('')+'<div></div>'.repeat(off);
+for(let i=1;i<=n;i++){const k=y+'-'+pad(mo+1)+'-'+pad(i),dd=S.days[k],we=(off+i-1)%7>4;
+g+=`<button data-open="${k}" class="${we?'we':''} ${k==TK?'today':''}"><span>${i}</span><span class="dots">${hrs(dd)?'<i class=d1></i>':''}${dd&&dd.ss.length?'<i class=d2></i>':''}${dl(k)?'<i class=d3></i>':''}</span></button>`}
+const lg=c=>`<i class="${c}" style="display:inline-block;width:8px;height:8px;border-radius:50%"></i>`;
+return head('This month','The big picture.')+nav(d.toLocaleDateString('en-GB',{month:'long',year:'numeric'}))+`<div class="grid">${g}</div><p class="mut">${lg('d1')} work &nbsp; ${lg('d2')} sessions &nbsp; ${lg('d3')} deadline</p>`}
+function vWork(){const tr=(a,b)=>a.map((e,i)=>[i,e]);
+return head('Work','Schools, caseload and reports.')+`<div class="card pk"><small>Use initials or codes for students and cases, never full names. This planner saves in this browser only.</small></div>
+<div class="sub">Schools</div>`+S.schools.map((e,i)=>`<div class="card"><div class="row">${I('S','schools.'+i+'.n',e.n,'school')}<button class="x" data-dels="schools.${i}">×</button></div>${I('S','schools.'+i+'.days',e.days,'days / hours on site')}${I('S','schools.'+i+'.c',e.c,'contact (head, teacher, secretary)')}</div>`).join('')+`<button class="btn" data-add="sch">+ school</button>
+<div class="sub">Caseload</div>`+(S.cases.length?'':'<div class="empty">'+cat('sleepy',50)+'<br>No cases added yet.</div>')+S.cases.map((e,i)=>`<div class="card"><div class="row">${I('S','cases.'+i+'.id',e.id,'initials / code')}<button class="x" data-dels="cases.${i}">×</button></div>${I('S','cases.'+i+'.focus',e.focus,'focus (attention, anxiety, assessment…)')}${I('S','cases.'+i+'.next',e.next,'next step')}<div class="two">${I('S','cases.'+i+'.date',e.date,'','date','data-re=1')}${sel('S','cases.'+i+'.st',e.st,CS)}</div><small>${cd(e.date)}</small></div>`).join('')+`<button class="btn" data-add="case">+ case</button>
+<div class="sub">Reports & deadlines</div>`+S.reports.map((e,i)=>`<div class="card"><div class="row">${I('S','reports.'+i+'.t',e.t,'report / task')}<button class="x" data-dels="reports.${i}">×</button></div><div class="two">${I('S','reports.'+i+'.who',e.who,'initials / code')}${I('S','reports.'+i+'.due',e.due,'','date','data-re=1')}</div>${sel('S','reports.'+i+'.st',e.st,RS)} <small>${cd(e.due)}</small></div>`).join('')+`<button class="btn" data-add="rep">+ report / deadline</button>`}
+function vStudy(){const ex=S.exams.map((e,i)=>[i,e]).sort((a,b)=>(a[1].date||'9')<(b[1].date||'9')?-1:1),as=S.asg.map((e,i)=>[i,e]).sort((a,b)=>(a[1].due||'9')<(b[1].due||'9')?-1:1);
+return head('Studies','For next year. Nothing here is needed until you want it.')+`<button class="btn o" data-tab="more">‹ back to More</button>`+`<div class="sub">Exams & big deadlines</div>`+(ex.length?'':'<div class="empty">'+cat('sleepy',50)+'<br>Nothing here yet.</div>')+ex.map(([i,e])=>`<div class="card"><div class="row">${C('S','exams.'+i+'.rd',e.rd,'')}${I('S','exams.'+i+'.course',e.course,'course')}<button class="x" data-dels="exams.${i}">×</button></div>${I('S','exams.'+i+'.what',e.what,'what (exam, paper, presentation)')}<div class="two">${I('S','exams.'+i+'.date',e.date,'','date','data-re=1')}${I('S','exams.'+i+'.time',e.time,'','time')}</div>${I('S','exams.'+i+'.where',e.where,'where')}<div style="margin-top:6px"><span class="pill">${cd(e.date)||'no date yet'}</span> <small>${e.rd?'prepared':'tick when prepared'}</small></div></div>`).join('')+`<button class="btn" data-add="exam">+ exam / deadline</button>
+<div class="sub">Assignments</div>`+as.map(([i,e])=>`<div class="card"><div class="row">${I('S','asg.'+i+'.t',e.t,'assignment')}<button class="x" data-dels="asg.${i}">×</button></div><div class="two">${I('S','asg.'+i+'.course',e.course,'course')}${I('S','asg.'+i+'.due',e.due,'','date','data-re=1')}</div><select data-r="S" data-k="asg.${i}.st" data-re=1>${['Not started','Started','Halfway','Done'].map(s=>`<option ${e.st==s?'selected':''}>${s}</option>`).join('')}</select> <small>${cd(e.due)}</small></div>`).join('')+`<button class="btn" data-add="asg">+ assignment</button>
+<div class="sub">Courses</div>`+S.courses.map((e,i)=>`<div class="card"><div class="row">${I('S','courses.'+i+'.n',e.n,'course')}<button class="x" data-dels="courses.${i}">×</button></div>${I('S','courses.'+i+'.w',e.w,'day, time, room or link')}${I('S','courses.'+i+'.c',e.c,'teacher + contact')}</div>`).join('')+`<button class="btn" data-add="course">+ course</button>`}
+function vCare(){const d=day(cur),ML=['rough','low','okay','good','great'];
+let tr='';for(let i=13;i>=0;i--){const k=add(cur,-i),m=+(S.days[k]&&S.days[k].mood)||0;tr+=`<i title="${k}" style="height:${m?10+m*9:4}px;opacity:${m?.35+m*.13:.25}"></i>`}
+const th=S.thx.map((e,i)=>[i,e]).sort((a,b)=>(a[1].date||'')<(b[1].date||'')?1:-1);
+return head('Care','A quiet space for you. Private to this device.')+nav(long(cur),cur==TK?'Today':'<a data-now=1 style="color:var(--wine)">back to today</a>')+
+`<div class="card pk"><h3>How am I today?</h3><div class="moods">${ML.map((l,i)=>`<button data-mood="${i+1}" class="${d.mood==i+1?'on':''}">${l}</button>`).join('')}</div>
+<div class="row" style="margin-top:8px"><span class="mut" style="width:96px">Hours slept</span><input style="width:80px" type="number" inputmode="decimal" data-r="d" data-k="sleep" value="${esc(d.sleep)}"></div>
+${I('d','cw',d.cw,'what is weighing on me')}${I('d','ch',d.ch,'what helped, even a little')}${I('d','gd',d.gd,'one small good thing')}</div>
+<div class="card"><h3>Last 14 days</h3><div class="trend">${tr}</div><small>Taller = better day. Empty days are fine.</small></div>
+<div class="card pk"><h3>Next therapy session</h3><div class="two">${I('S','nx.d',S.nx.d,'','date','data-re=1')}${I('S','nx.t',S.nx.t,'','time')}</div>${I('S','nx.w',S.nx.w,'with (therapist, group…)')}<small>${cd(S.nx.d)}</small></div>
+<div class="card"><h3>Bring to the next session</h3>${S.tq.map((x,i)=>`<div class="row">${C('S','tq.'+i+'.d',x.d,'')}${I('S','tq.'+i+'.t',x.t,'a thought, question, moment')}<button class="x" data-dels="tq.${i}">×</button></div>`).join('')}<div style="margin-top:8px"><button class="btn o" data-add="tq">+ add</button></div></div>
+<div class="sub">Session notes</div>`+th.map(([i,e])=>`<div class="card">${I('S','thx.'+i+'.date',e.date,'','date','data-re=1')}<textarea data-r="S" data-k="thx.${i}.note" placeholder="what came up, what stayed with me" style="min-height:80px;margin-top:6px">${esc(e.note)}</textarea>${I('S','thx.'+i+'.tr',e.tr,'something to try before next time')}<div style="text-align:right"><button class="x" data-dels="thx.${i}">remove</button></div></div>`).join('')+`<button class="btn" data-add="thx">+ session note</button>
+<div class="sub">My toolbox</div><div class="card"><h3>When it gets hard, I can…</h3>${S.tool.map((x,i)=>`<div class="row">${cat('happy',24)}${I('S','tool.'+i,x,'something that helps')}<button class="x" data-dels="tool.${i}">×</button></div>`).join('')}<div style="margin-top:8px"><button class="btn o" data-add="tool">+ add</button></div></div>
+<div class="card"><h3>After a heavy work day</h3><small>How I switch off and let the day go.</small><textarea data-r="S" data-k="wind" style="margin-top:8px;min-height:80px">${esc(S.wind)}</textarea></div>
+<div class="card"><h3>People who help</h3>${S.ppl.map((x,i)=>`<div class="card" style="margin:6px 0">${I('S','ppl.'+i+'.n',x.n,'name')}${I('S','ppl.'+i+'.h',x.h,'how they help')}<div style="text-align:right"><button class="x" data-dels="ppl.${i}">remove</button></div></div>`).join('')}<button class="btn o" data-add="ppl">+ add</button></div>
+<div class="card pk"><h3>If things feel too much</h3><small>If you are in immediate danger, call your local emergency number. Write the people and services you would reach out to:</small><textarea data-r="S" data-k="crisis" style="margin-top:8px;min-height:90px">${esc(S.crisis)}</textarea></div>
+<p class="mut" style="text-align:center">This space is for your own reflection. It doesn't replace professional care.</p>`}
+function vMore(){return head('More','Brain dump, reflection and fresh starts.')+`<div class="card"><h3>Brain dump</h3><small>Get it out of your head. Sort it later, or never.</small><textarea data-r="S" data-k="dump" style="margin-top:8px;min-height:140px">${esc(S.dump)}</textarea></div>
+<div class="card"><h3>Supervision & reflection</h3><small>Questions for supervision, what stayed with you, what you'd do differently. No names.</small><textarea data-r="S" data-k="sup" style="margin-top:8px;min-height:140px">${esc(S.sup)}</textarea></div>
+<div class="card pk"><h3>Fresh start</h3><small>Behind or overwhelmed? Only this week counts. What are the 3 things that really matter?</small>${[0,1,2].map(i=>`<div class="row">${I('S','fresh.'+i,S.fresh[i],'only this matters')}</div>`).join('')}</div>
+<div class="card"><h3>Things that went well</h3>${S.wins.map((w,i)=>`<div class="row">${cat('happy',26)}${I('S','wins.'+i,w)}<button class="x" data-dels="wins.${i}">×</button></div>`).join('')}<div style="margin-top:8px"><button class="btn o" data-add="win">+ add one</button></div></div>
+<div class="card pk row">${cat('smug',40)}<div class="sp"><b>Studies</b><br><small>Back in school next year? Exams, assignments and courses live here.</small></div><button class="btn" data-tab="study">Open</button></div>`}
+function render(){const a=document.getElementById('app'),y=window.scrollY;
+a.innerHTML=({today:vToday,week:vWeek,month:vMonth,work:vWork,care:vCare,more:vMore,study:vStudy}[tab])()+`<div class="tabs">${[['today','Today'],['week','Week'],['month','Month'],['work','Work'],['care','Care'],['more','More']].map(([k,l])=>`<button data-tab="${k}" class="${tab==k||(k=='more'&&tab=='study')?'on':''}">${l}</button>`).join('')}</div>`;window.scrollTo(0,y)}
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;setp(root(t.dataset.r),k,t.type=='checkbox'?+t.checked:t.value);save();if(t.dataset.re)render()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab],[data-nav],[data-open],[data-en],[data-mood],[data-del],[data-dels],[data-add],[data-now]');if(!b)return;const D=b.dataset;
+if(D.tab){tab=D.tab;window.scrollTo(0,0)}
+else if(D.now)cur=TK;
+else if(D.nav){const n=+D.nav;if(tab=='week')cur=add(cur,7*n);else if(tab=='month'){const d=pd(cur);d.setDate(1);d.setMonth(d.getMonth()+n);cur=ymd(d)}else cur=add(cur,n)}
+else if(D.open){cur=D.open;tab='today';window.scrollTo(0,0)}
+else if(D.mood){const d=day(cur);d.mood=d.mood==D.mood?'':D.mood}
+else if(D.en){const d=day(cur);d.en=d.en==D.en?'':D.en}
+else if(D.del){const a=D.del.split('.');day(cur)[a[0]].splice(+a[1],1)}
+else if(D.dels){const a=D.dels.split('.');S[a[0]].splice(+a[1],1)}
+else if(D.add){const a=D.add,d=()=>day(cur);({ss:()=>d().ss.push({tm:'',who:'',ty:'Counselling',d:0}),dc:()=>d().dc.push({t:'',d:0}),fu:()=>d().fu.push({t:'',d:0}),case:()=>S.cases.push({id:'',focus:'',next:'',date:'',st:'Active'}),rep:()=>S.reports.push({t:'',who:'',due:'',st:'To do'}),sch:()=>S.schools.push({n:'',days:'',c:''}),exam:()=>S.exams.push({course:'',what:'',date:'',time:'',where:'',rd:0}),asg:()=>S.asg.push({t:'',course:'',due:'',st:'Not started'}),course:()=>S.courses.push({n:'',w:'',c:''}),win:()=>S.wins.push(''),thx:()=>S.thx.push({date:TK,note:'',tr:''}),tq:()=>S.tq.push({t:'',d:0}),tool:()=>S.tool.push(''),ppl:()=>S.ppl.push({n:'',h:''})})[a]()}
+save();render()});
+render();
+</script></body></html>
